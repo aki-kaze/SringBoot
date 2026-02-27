@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.sringboot.mapper.AttractionMapper">
+    
+    <resultMap id="BaseResultMap" type="org.example.sringboot.entity.Attraction">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="price" property="price"/>
+        <result column="image" property="image"/>
+        <result column="intro" property="intro"/>
+        <result column="opening_hours" property="openingHours"/>
+        <result column="address" property="address"/>
+        <result column="category" property="category"/>
+        <result column="badge" property="badge"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+    
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM attraction ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectById" parameterType="Long" resultMap="BaseResultMap">
+        SELECT * FROM attraction WHERE id = #{id}
+    </select>
+    
+    <select id="selectByCategory" parameterType="String" resultMap="BaseResultMap">
+        SELECT * FROM attraction WHERE category = #{category} ORDER BY create_time DESC
+    </select>
+    
+    <insert id="insert" parameterType="org.example.sringboot.entity.Attraction" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO attraction (title, price, image, intro, opening_hours, address, category, badge, status, create_time, update_time)
+        VALUES (#{title}, #{price}, #{image}, #{intro}, #{openingHours}, #{address}, #{category}, #{badge}, #{status}, #{createTime}, #{updateTime})
+    </insert>
+    
+    <update id="update" parameterType="org.example.sringboot.entity.Attraction">
+        UPDATE attraction SET
+        title = #{title},
+        price = #{price},
+        image = #{image},
+        intro = #{intro},
+        opening_hours = #{openingHours},
+        address = #{address},
+        category = #{category},
+        badge = #{badge},
+        status = #{status},
+        update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="Long">
+        DELETE FROM attraction WHERE id = #{id}
+    </delete>
+    
+</mapper>
+

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.sringboot.mapper.ActivityMapper">
+    
+    <resultMap id="BaseResultMap" type="org.example.sringboot.entity.Activity">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="image" property="image"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="location" property="location"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+    
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM activity ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectById" parameterType="Long" resultMap="BaseResultMap">
+        SELECT * FROM activity WHERE id = #{id}
+    </select>
+    
+    <insert id="insert" parameterType="org.example.sringboot.entity.Activity" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO activity (title, description, image, start_time, end_time, location, status, create_time, update_time)
+        VALUES (#{title}, #{description}, #{image}, #{startTime}, #{endTime}, #{location}, #{status}, #{createTime}, #{updateTime})
+    </insert>
+    
+    <update id="update" parameterType="org.example.sringboot.entity.Activity">
+        UPDATE activity SET
+        title = #{title},
+        description = #{description},
+        image = #{image},
+        start_time = #{startTime},
+        end_time = #{endTime},
+        location = #{location},
+        status = #{status},
+        update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="Long">
+        DELETE FROM activity WHERE id = #{id}
+    </delete>
+    
+</mapper>
+

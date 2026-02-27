@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.sringboot.mapper.MomentMapper">
+    
+    <resultMap id="BaseResultMap" type="org.example.sringboot.entity.Moment">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="nickname" property="nickname"/>
+        <result column="avatar" property="avatar"/>
+        <result column="content" property="content"/>
+        <result column="images" property="images"/>
+        <result column="like_count" property="likeCount"/>
+        <result column="comment_count" property="commentCount"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+    
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM moment ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectById" parameterType="Long" resultMap="BaseResultMap">
+        SELECT * FROM moment WHERE id = #{id}
+    </select>
+    
+    <select id="selectByUserId" parameterType="Long" resultMap="BaseResultMap">
+        SELECT * FROM moment WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+    
+    <insert id="insert" parameterType="org.example.sringboot.entity.Moment" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO moment (user_id, nickname, avatar, content, images, like_count, comment_count, status, create_time, update_time)
+        VALUES (#{userId}, #{nickname}, #{avatar}, #{content}, #{images}, #{likeCount}, #{commentCount}, #{status}, #{createTime}, #{updateTime})
+    </insert>
+    
+    <update id="update" parameterType="org.example.sringboot.entity.Moment">
+        UPDATE moment SET
+        content = #{content},
+        status = #{status},
+        update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="delete" parameterType="Long">
+        DELETE FROM moment WHERE id = #{id}
+    </delete>
+    
+</mapper>
+
